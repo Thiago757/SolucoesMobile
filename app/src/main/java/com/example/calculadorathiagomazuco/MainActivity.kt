@@ -26,7 +26,7 @@ class MainActivity : ComponentActivity() {
             CalculadoraThiagoMazucoTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
-                    color = Color(0xFF121212) // Fundo moderno escuro (Dark Mode)
+                    color = Color(0xFF121212)
                 ) {
                     CalculadoraScreen()
                 }
@@ -37,16 +37,12 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun CalculadoraScreen() {
-    // --- ESTADOS ---
     var displayValue by remember { mutableStateOf("0") }
     var primeiroValor by remember { mutableStateOf<Double?>(null) }
     var operador by remember { mutableStateOf<String?>(null) }
     var aguardandoProximoNumero by remember { mutableStateOf(false) }
 
-    // --- LÓGICA DO VISOR COMPLETO ---
-    // Esta variável avalia os estados e monta a frase "1 + 3" para a tela
     val textoVisor = if (primeiroValor != null && operador != null) {
-        // Tira o .0 do primeiro valor se for inteiro para ficar bonito na tela
         val primeiroFormatado = if (primeiroValor!! % 1.0 == 0.0) {
             primeiroValor!!.toLong().toString()
         } else {
@@ -54,15 +50,14 @@ fun CalculadoraScreen() {
         }
 
         if (aguardandoProximoNumero) {
-            "$primeiroFormatado $operador " // Mostra ex: "1 + "
+            "$primeiroFormatado $operador "
         } else {
-            "$primeiroFormatado $operador $displayValue" // Mostra ex: "1 + 3"
+            "$primeiroFormatado $operador $displayValue"
         }
     } else {
-        displayValue // Mostra só o número atual se não tiver operador
+        displayValue
     }
 
-    // --- FUNÇÕES DE AÇÃO ---
     fun onNumeroClick(numero: String) {
         if (displayValue == "0" || aguardandoProximoNumero) {
             displayValue = numero
@@ -117,20 +112,17 @@ fun CalculadoraScreen() {
         }
     }
 
-    // --- CORES DA UI ---
     val corNumero = Color(0xFF333333)
     val corOperador = Color(0xFFFF9500)
     val corLimpar = Color(0xFFD32F2F)
     val corTextoBranco = Color.White
 
-    // --- INTERFACE VISUAL ---
     Column(
         modifier = Modifier
             .fillMaxSize()
             .padding(24.dp),
         verticalArrangement = Arrangement.Bottom
     ) {
-        // Visor (Agora usa a variável textoVisor)
         Text(
             text = textoVisor,
             modifier = Modifier
@@ -138,12 +130,11 @@ fun CalculadoraScreen() {
                 .padding(bottom = 32.dp),
             textAlign = TextAlign.End,
             color = corTextoBranco,
-            fontSize = 64.sp, // Fonte levemente menor para caber toda a expressão
+            fontSize = 64.sp,
             fontWeight = FontWeight.Light,
-            maxLines = 2 // Permite que a conta quebre linha se for muito grande
+            maxLines = 2
         )
 
-        // Linha 1
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             CalculadoraBotao("7", Modifier.weight(1f), corNumero) { onNumeroClick("7") }
             CalculadoraBotao("8", Modifier.weight(1f), corNumero) { onNumeroClick("8") }
@@ -153,7 +144,6 @@ fun CalculadoraScreen() {
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // Linha 2
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             CalculadoraBotao("4", Modifier.weight(1f), corNumero) { onNumeroClick("4") }
             CalculadoraBotao("5", Modifier.weight(1f), corNumero) { onNumeroClick("5") }
@@ -163,7 +153,6 @@ fun CalculadoraScreen() {
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // Linha 3
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             CalculadoraBotao("1", Modifier.weight(1f), corNumero) { onNumeroClick("1") }
             CalculadoraBotao("2", Modifier.weight(1f), corNumero) { onNumeroClick("2") }
@@ -173,7 +162,6 @@ fun CalculadoraScreen() {
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        // Linha 4
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             CalculadoraBotao("0", Modifier.weight(1f), corNumero) { onNumeroClick("0") }
             CalculadoraBotao("C", Modifier.weight(1f), corLimpar) { onLimparClick() }
